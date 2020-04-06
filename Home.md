@@ -94,3 +94,19 @@ This is done by finding the minimum distance between the transformed base line *
 
 ![Image description](https://github.com/slaviboy/InfiniteGridView/blob/master/screens/image7.png)  
 (**image7**)
+
+## Properties   
+Here is a list with all supported properties, that can be used to change lines color, stroke width and the distance between lines:
+
+* **distanceBetweenVerticalLines**
+* **verticalLinesStrokeWidthThick**
+* **verticalLinesStrokeWidthNormal**
+* **verticalLinesThickLineIndex**
+* **verticalNormalLinesColor**
+* **verticalThickLinesColor**
+* **distanceBetweenHorizontalLines**
+* **horizontalLinesStrokeWidthThick**
+* **horizontalLinesStrokeWidthNormal**
+* **horizontalLinesThickLineIndex**
+* **horizontalNormalLinesColor**
+* **horizontalThickLinesColor**
