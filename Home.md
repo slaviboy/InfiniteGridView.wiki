@@ -1,12 +1,12 @@
 # InfiniteGridView
 Wiki page for the InfiniteGridView made using Kotlin
-
-![Image description](https://github.com/slaviboy/InfiniteGridView/blob/master/screens/image8.png)  
-
+ 
 ## About 
-The idea is to create a infinite grid, that can have a transformations applied to it and only the visible lines that are seen by the user are drawn. You would be able to set the background color, horizontal and vertical lines color and stroke width. There will be two types of lines normal and thick lines, and there will be a way to set through how many normal lines a thick line will be used. Below is the overview of the algorithm that is used in this library.
+The idea is to create a infinite grid, that can have a transformations applied to it and only the visible lines that are seen by the user are drawn. You would be able to set the background color, horizontal and vertical lines color and stroke width. There will be two types of lines normal and thick lines, and there will be a way to set through how many normal lines a thick line will be used. Below is the overview of the algorithms that are used in this library.
 
----
+![Image description](https://github.com/slaviboy/InfiniteGridView/blob/master/screens/gif_blue.gif)  
+
+## Algorithm 
 First after the transformation are made, the new distance between line is found. The new distance is calculated from the initial line distance multiplied by the current transformation matrix scale factor (**image1**).  
 
 ![Image description](https://github.com/slaviboy/InfiniteGridView/blob/master/screens/image1.png)  
@@ -95,18 +95,40 @@ This is done by finding the minimum distance between the transformed base line *
 ![Image description](https://github.com/slaviboy/InfiniteGridView/blob/master/screens/image7.png)  
 (**image7**)
 
+## How to use
+To create a infinite grid view, we just need to create a InfiniteGridView object in the layout file using xml. Use the code below to create a infinite grid with blue background and white lines.
+
+```xml
+<com.slaviboy.infinitegridview.InfiniteGridView
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     android:background="#46ADE8"
+     app:horizontalNormalLinesColor="#ffffff"
+     app:horizontalThickLinesColor="#ffffff"
+     app:verticalNormalLinesColor="#ffffff"
+     app:verticalThickLinesColor="#ffffff" />
+```
+  
+Here is the result of the code above.  
+<img src="https://github.com/slaviboy/InfiniteGridView/blob/master/screens/image14.png" width="700" height="auto" />
+
+To change the color or thickness of the lines the custom properties for the class InfiniteGridView are used.
 ## Properties   
 Here is a list with all supported properties, that can be used to change lines color, stroke width and the distance between lines:
 
-* **distanceBetweenVerticalLines**
-* **verticalLinesStrokeWidthThick**
-* **verticalLinesStrokeWidthNormal**
-* **verticalLinesThickLineIndex**
-* **verticalNormalLinesColor**
-* **verticalThickLinesColor**
-* **distanceBetweenHorizontalLines**
-* **horizontalLinesStrokeWidthThick**
-* **horizontalLinesStrokeWidthNormal**
-* **horizontalLinesThickLineIndex**
-* **horizontalNormalLinesColor**
-* **horizontalThickLinesColor**
+| Properties                                       | Type                                                         | Default Values        |
+| ------------------------------------------------ | ------------------------------------------------------------ | --------------------- |
+| `app:distanceBetweenVerticalLines`               | dimension                                                    | 0.04f                 |
+| `app:verticalLinesStrokeWidthThick`              | float                                                        | 0.006f                |
+| `app:verticalLinesStrokeWidthNormal`             | float                                                        | 0.002f                |
+| `app:verticalLinesThickLineIndex`                | integer                                                      | 5                     |
+| `app:verticalNormalLinesColor`                   | color                                                        | Color.BLACK           |
+| `app:verticalThickLinesColor`                    | color                                                        | Color.BLACK           |
+| `app:distanceBetweenHorizontalLines`             | dimension                                                    | 0.04f                 |
+| `app:horizontalLinesStrokeWidthThick`            | float                                                        | 0.006f                |
+| `app:horizontalLinesStrokeWidthNormal`           | float                                                        | 0.002f                |
+| `app:horizontalLinesThickLineIndex`              | integer                                                      | 5                     |
+| `app:horizontalNormalLinesColor`                 | color                                                        | Color.BLACK           |
+| `app:horizontalThickLinesColor`                  | color                                                        | Color.BLACK           |
+
+Using the properties above, the line stroke width and color can be changed. Another useful property show though how many normal lines a thick line should be drawn.
